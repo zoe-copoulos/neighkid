@@ -11,6 +11,7 @@ function HomePage() {
       <h3>Logged in Users can see this page</h3>
       <p>Your username is: {user.username}</p>
       <p>Your ID is: {user.id}</p>
+      <p>{ JSON.stringify( user ) }</p>
       <button onClick={logOut}>
         Log Out
       </button>
