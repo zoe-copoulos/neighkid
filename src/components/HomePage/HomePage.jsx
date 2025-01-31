@@ -7,7 +7,8 @@ function HomePage() {
 
   return (
     <>
-      <h2>Home Page</h2>
+      <h2>Neighkid</h2>
+      <h3>Logged in Users can see this page</h3>
       <p>Your username is: {user.username}</p>
       <p>Your ID is: {user.id}</p>
       <button onClick={logOut}>
