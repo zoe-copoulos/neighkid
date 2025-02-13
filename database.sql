@@ -9,11 +9,17 @@ DROP TABLE IF EXISTS "user";
 --------------------------------------------------
 -- TABLE SCHEMAS:
 CREATE TABLE "user" (
-  "id" SERIAL PRIMARY KEY,
-  "username" VARCHAR (80) UNIQUE NOT NULL,
-  "password" VARCHAR (1000) NOT NULL,
-  "inserted_at" TIMESTAMPTZ NOT NULL DEFAULT now(),
-  "updated_at" TIMESTAMPTZ NOT NULL DEFAULT now()
+    "id" SERIAL PRIMARY KEY,
+    "username" VARCHAR (100) UNIQUE NOT NULL,
+    "password" VARCHAR (100) NOT NULL,
+    "clearance_level" INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE "horse" (
+    "id" SERIAL PRIMARY KEY,
+    "horse_name" VARCHAR (80) UNIQUE NOT NULL,
+    "owner" VARCHAR (100) NOT NULL,   
+    "clipped_status" INT  DEFAULT 0
 );
 
 
@@ -30,6 +36,11 @@ CREATE TABLE "user" (
 --   ('unicorn10', '$2a$10$oGi81qjXmTh/slGzYOr2fu6NGuCwB4kngsiWQPToNrZf5X8hxkeNG'), --pw: 123
 --   ('cactusfox', '$2a$10$8./c/6fB2BkzdIrAUMWOxOlR75kgmbx/JMrMA5gA70c9IAobVZquW'); --pw: 123
 
+INSERT INTO "user" ("username", "password", "clearance_level")
+VALUES ('Zoe','password',2),('Laura','password',1);
+
+INSERT INTO "horse" ("horse_name", "owner", "clipped_status")
+VALUES ('Cash','Zoe',0), ('Klaus','Laura',1);
 
 -------------------------------------------------------
 --------------------------------------------------

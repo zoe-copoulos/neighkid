@@ -1,5 +1,7 @@
 import useStore from '../../zustand/store'
-
+import react from 'react';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
 
 function HomePage() {
   const user = useStore((state) => state.user);
