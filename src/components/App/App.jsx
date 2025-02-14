@@ -10,6 +10,11 @@ import Nav from '../Nav/Nav';
 import HomePage from '../HomePage/HomePage';
 import LoginPage from '../LoginPage/LoginPage';
 import RegisterPage from '../RegisterPage/RegisterPage';
+import AdminDashboard from '../AdminDashboard/AdminDashboard';
+import BlanketRecommendation from '../BlanketRecommendation/BlanketRecommendation';
+import Dashboard from '../Dashboard/Dashboard';
+import AddHorse from '../AddHorse/AddHorse';
+
 
 
 function App() {

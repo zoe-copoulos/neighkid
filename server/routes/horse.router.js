@@ -13,9 +13,19 @@ router.get('/', (req, res) => {
     });
 });
 
-// ✅ POST (Placeholder response)
-router.post('/', (req, res) => {
-    res.send('meow');
+// ✅ POST horse
+router.post('/', async (req, res) => {
+    const { horse_name, owner, clipped_status } = req.body;
+    try {
+      await pool.query(
+        `INSERT INTO "horse" (horse_name, owner, clipped_status) VALUES ($1, $2, $3)`,
+        [horse_name, owner, clipped_status]
+      );
+      res.sendStatus(201);
+    } catch (err) {
+      console.error('Error adding horse:', err);
+      res.sendStatus(500);
+    }
   });
   
   // ✅ PUT (Placeholder response)
