@@ -1,18 +1,16 @@
-import { useState, useEffect } from 'react';
-import useStore from '../../zustand/store';
+import { useNavigate } from 'react-router-dom';
 
-
-function AddHorseButton() {
-  
-  const [ hook, setHook ] = useState( '' );
+const AddHorseButton = () => {
+  const navigate = useNavigate(); // navigation hook
 
   return (
-    <>
-      <h1>AddHorseButton</h1>
-    </>
+    <button onClick={() => navigate('/admin/add-horse')}>
+      Add Horse
+    </button>
   );
-}
-
+};
 
 export default AddHorseButton;
-  
+
+// currently unsure I even need this since I wrote the same thing in the admin dashboard but here it is anyway
+// I could replace that in admin dashboard with this reusable button in theory?
