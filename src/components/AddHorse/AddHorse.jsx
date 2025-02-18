@@ -44,5 +44,6 @@ const AddHorse = () => {
      </div>
    );
  };
+ 
   export default AddHorse;
 

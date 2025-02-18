@@ -4,7 +4,8 @@ const pool = require('../modules/pool');
 //GET horses
 router.get('/', (req, res) => {
     console.log('GET /api/horse');
-    pool.query('SELECT * from "horse";').then((result) => {
+    const queryText = `SELECT * FROM "horse";`;
+    pool.query( queryText ).then((result) => {
         res.send(result.rows);
     }).catch((error) => {
         console.log('Error GET /api/horse', error)

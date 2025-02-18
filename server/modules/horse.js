@@ -11,3 +11,5 @@ const allHorses = ()=>{
 }
 
 module.exports = allHorses;
+
+//added this while watching the video with dev but am unsure of its use or need to exist 

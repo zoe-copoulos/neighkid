@@ -14,8 +14,9 @@ import AdminDashboard from '../AdminDashboard/AdminDashboard';
 import BlanketRecommendation from '../BlanketRecommendation/BlanketRecommendation';
 import Dashboard from '../Dashboard/Dashboard';
 import AddHorse from '../AddHorse/AddHorse';
-
-
+import UpdateHorse from '../UpdateHorse/UpdateHorse';
+import UpdateHorseButton from '../UpdateHorseButton/UpdateHorseButton';
+import AddHorseButton from '../AddHorseButton/AddHorseButton';
 
 function App() {
   const user = useStore((state) => state.user);
@@ -33,36 +34,40 @@ function App() {
       </header>
       <main>
         <Routes>
+          {/* homepage or login depending on auth */}
           <Route 
             exact path="/"
-            element={
-              user.id ? (
-                <HomePage /> // Render HomePage for authenticated user.
-              ) : (
-                <Navigate to="/login" replace /> // Redirect unauthenticated user.
-              )
-            }
+            element={user.id ? <HomePage /> : <Navigate to="/login" replace />}
           />
+
+          {/* login page */}
           <Route 
             exact path="/login"
-            element={
-              user.id ? (
-                <Navigate to="/" replace /> // Redirect authenticated user.
-              ) : (
-                <LoginPage /> // Render LoginPage for unauthenticated user.
-              )
-            }
+            element={user.id ? <Navigate to="/" replace /> : <LoginPage />}
           />
+
+          {/* registration page */}
           <Route 
             exact path="/registration"
-            element={
-              user.id ? (
-                <Navigate to="/" replace /> // Redirect authenticated user.
-              ) : (
-                <RegisterPage /> // Render RegisterPage for unauthenticated user.
-              )
-            }
+            element={user.id ? <Navigate to="/" replace /> : <RegisterPage />}
           />
+
+          {/* admin dashboard */}
+          <Route exact path="/admin" element={<AdminDashboard />} />
+
+          {/* add horse page */}
+          <Route exact path="/admin/add-horse" element={<AddHorse />} />
+
+          {/* update horse page */}
+          <Route exact path="/admin/update-horse/:horseId" element={<UpdateHorse />} />
+
+          {/* user dashboard */}
+          <Route exact path="/dashboard" element={<Dashboard />} />
+
+          {/* blanket recommendation*/}
+          <Route exact path="/recommendation" element={<BlanketRecommendation />} />
+
+          {/* about */}
           <Route 
             exact path="/about"
             element={
@@ -96,12 +101,9 @@ function App() {
               </>
             }
           />
-          <Route
-            path="*"
-            element={
-              <h2>404 Page</h2>
-            } 
-          />
+
+          {/* catch all error */}
+          <Route path="*" element={<h2>404 Page Not Found</h2>} />
         </Routes>
       </main>
       <footer>
@@ -110,6 +112,5 @@ function App() {
     </>
   );
 }
-
 
 export default App;

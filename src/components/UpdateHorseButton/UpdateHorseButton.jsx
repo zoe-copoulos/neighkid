@@ -13,5 +13,5 @@ const UpdateHorseButton = ({ horseId }) => {
 export default UpdateHorseButton;
 
 // much like AddHorseButton I...
-// currently unsure I even need this since I wrote the same thing in the admin dashboard but here it is anyway
+// currently unsure I even need this since I wrote something in the admin dashboard but here it is anyway
 // I could replace that in admin dashboard with this reusable button in theory?
