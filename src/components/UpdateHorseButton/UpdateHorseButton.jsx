@@ -1,11 +1,17 @@
-function UpdateHorseButton() {
+import { useState, useEffect } from 'react';
+import useStore from '../../zustand/store';
 
-    return (
-      <div className='UpdateHorseButton'>
-        <h1>UpdateHorseButton</h1>
-       </div>
-    );
-  }
+
+function UpdateHorseButton() {
   
-  export default UpdateHorseButton;
-  
+  const [ hook, setHook ] = useState( '' );
+
+  return (
+    <>
+      <h1>UpdateHorseButton</h1>
+    </>
+  );
+}
+
+
+export default UpdateHorseButton;

@@ -1,11 +1,18 @@
-function AddHorseButton() {
+import { useState, useEffect } from 'react';
+import useStore from '../../zustand/store';
 
-    return (
-      <div className='AddHorseButton'>
-        <h1>AddHorseButton</h1>
-       </div>
-    );
-  }
+
+function AddHorseButton() {
   
-  export default AddHorseButton;
+  const [ hook, setHook ] = useState( '' );
+
+  return (
+    <>
+      <h1>AddHorseButton</h1>
+    </>
+  );
+}
+
+
+export default AddHorseButton;
   

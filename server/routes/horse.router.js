@@ -1,5 +1,4 @@
-const express = require('express');
-const router = express.Router();
+const router = require ('express').Router();
 const pool = require('../modules/pool');
 
 //GET horses
@@ -13,7 +12,7 @@ router.get('/', (req, res) => {
     });
 });
 
-// ✅ POST horse
+// POST horse
 router.post('/', async (req, res) => {
     const { horse_name, owner, clipped_status } = req.body;
     try {
@@ -28,7 +27,7 @@ router.post('/', async (req, res) => {
     }
   });
   
-  // ✅ PUT (Placeholder response)
+  // PUT (Placeholder response)
   router.put('/:id', (req, res) => {
     res.send('meow');
   });

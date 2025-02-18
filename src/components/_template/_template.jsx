@@ -1,11 +1,17 @@
-function _template() {
+import { useState, useEffect } from 'react';
+import useStore from '../../zustand/store';
 
-    return (
-      <div className='_template'>
-        <h1>_template</h1>
-       </div>
-    );
-  }
+
+function _template() {
   
-  export default _template;
-  
+  const [ hook, setHook ] = useState( '' );
+
+  return (
+    <>
+      <h1>_template</h1>
+    </>
+  );
+}
+
+
+export default _template;
