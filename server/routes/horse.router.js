@@ -35,7 +35,9 @@ router.post('/', async (req, res) => {
   const { horse_name, owner, clipped_status } = req.body;
   try {
     await pool.query(
-      `INSERT INTO "horse" (horse_name, owner, clipped_status) VALUES ($1, $2, $3)`,
+      `INSERT INTO "horse"
+       (horse_name, owner, clipped_status)
+      VALUES ($1, $2, $3)`,
       [horse_name, owner, clipped_status]
     );
     res.sendStatus(201);
@@ -45,9 +47,38 @@ router.post('/', async (req, res) => {
   }
 });
 
-// PUT (Placeholder response)
-router.put('/:id', (req, res) => {
-  res.send('meow');
+// PUT update horse by id
+router.put('/:id', async (req, res) => {
+  const { id } = req.params;
+  const { horse_name, owner, clipped_status } = req.body;
+
+  console.log(`Updating horse with ID: ${id}`);
+  console.log(
+    `New values - Name: ${horse_name}, Owner: ${owner}, Clipped: ${clipped_status}`
+  );
+
+  // Ensure clipped_status is stored as 1 or 0
+  const clippedStatusValue = clipped_status ? 1 : 0;
+
+  const queryText = `
+    UPDATE "horse"
+    SET horse_name = $1, owner = $2, clipped_status = $3
+    WHERE id = $4;
+  `;
+
+  try {
+    const result = await pool.query(queryText, [
+      horse_name,
+      owner,
+      clippedStatusValue,
+      id,
+    ]);
+    console.log(`Update result:`, result);
+    res.sendStatus(200);
+  } catch (error) {
+    console.error('Error updating horse:', error);
+    res.sendStatus(500);
+  }
 });
 
 module.exports = router;

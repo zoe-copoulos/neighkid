@@ -26,7 +26,7 @@ const UpdateHorse = () => {
     e.preventDefault();
 
     try {
-      await axios.put(`/api/horse.router/${horseId}`, {
+      await axios.put(`/api/horse/${horseId}`, {
         horse_name,
         owner,
         clipped_status,
