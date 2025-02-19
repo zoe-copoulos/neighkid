@@ -1,37 +1,34 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
-
+import useStore from '../../zustand/store';
 
 const AdminDashboard = () => {
- const [horses, setHorses] = useState([]);
- const navigate = useNavigate();
+  const fetchHorses = useStore((store) => store.fetchHorses);
+  const horses = useStore((store) => store.horses);
+  const navigate = useNavigate();
 
+  console.log (horses)
 
- useEffect(() => {
-   axios.get('/api/horses').then((response) => {
-     setHorses(response.data);
-   });
- }, []);
+  useEffect(() => {
+    fetchHorses();
+  }, []);
 
-
- return (
-   <div className="p-6">
-     <h1>Admin Dashboard</h1>
-     <button onClick={() => navigate('/admin/add-horse')}>Add Horse</button>
-     <ul>
-       {horses.map((horse) => (
-         <li key={horse.id}>
-           {horse.horsename} <button onClick={() => navigate(`/admin/update-horse/${horse.id}`)}>Edit</button>
-         </li>
-       ))}
-     </ul>
-   </div>
- );
+  return (
+    <div className="p-6">
+      <h1>Admin Dashboard</h1>
+      <button onClick={() => navigate('/admin/add-horse')}>Add Horse</button>
+      <ul>
+        {horses.map((horse) => (
+          <li key={horse.id}>
+            {horse.horse_name}{' '}
+            <button onClick={() => navigate(`/admin/update-horse/${horse.id}`)}>
+              Edit
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 };
 
-
 export default AdminDashboard;
-
-
-

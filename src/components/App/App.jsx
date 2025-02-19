@@ -7,7 +7,6 @@ import {
 
 import useStore from '../../zustand/store';
 import Nav from '../Nav/Nav';
-import HomePage from '../HomePage/HomePage';
 import LoginPage from '../LoginPage/LoginPage';
 import RegisterPage from '../RegisterPage/RegisterPage';
 import AdminDashboard from '../AdminDashboard/AdminDashboard';
@@ -37,7 +36,7 @@ function App() {
           {/* homepage or login depending on auth */}
           <Route 
             exact path="/"
-            element={user.id ? <HomePage /> : <Navigate to="/login" replace />}
+            element={user.id ? <Dashboard /> : <Navigate to="/login" replace />}
           />
 
           {/* login page */}

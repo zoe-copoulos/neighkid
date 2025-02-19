@@ -1,20 +1,14 @@
-import { useLocation } from 'react-router-dom';
-import { useState, useEffect } from 'react';
-import axios from 'axios';
+import { useEffect } from 'react';
+import useStore from '../../zustand/store';
 
 
 const BlanketRecommendation = () => {
- const { state } = useLocation();
- const { temperature, selectedHorse } = state;
- const [recommendation, setRecommendation] = useState('');
+const recommendation = useStore((store) => store.recommendation);
+const fetchRecommendation = useStore((store)=> store.fetchRecommendation);
 
-
- useEffect(() => {
-   axios.get(`/api/blanket.recommendation?temp=${temperature}&horse=${selectedHorse}`).then((response) => {
-     setRecommendation(response.data.recommendation);
-   });
- }, [temperature, selectedHorse]);
-
+useEffect(() => {
+  fetchRecommendation();
+}, []);
 
  return (
    <div className="p-6">

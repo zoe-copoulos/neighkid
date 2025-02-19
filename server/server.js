@@ -14,6 +14,7 @@ const passport = require('./strategies/user.strategy');
 // Require router files:
 const userRouter = require('./routes/user.router');
 const horseRouter = require('./routes/horse.router');
+const blanketRecommendationRouter = require('./routes/blanketRecommendation.router')
 
 // NOW COMMENTED THIS OUT commented out userRouter to try and import all routes from index file
 // const routes = require('./routes'); // Import all routes
@@ -29,6 +30,7 @@ app.use(passport.session());
 // Apply router files:
 app.use('/api/user', userRouter);
 app.use('/api/horse', horseRouter);
+app.use('/api/blanket-recommendation', blanketRecommendationRouter);
 
 app.get('/', (req, res) => res.send('Neighkid API Running'));
 

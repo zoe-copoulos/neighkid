@@ -1,28 +1,24 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
+import useStore from '../../zustand/store';
 
 const UpdateHorse = () => {
   const { horseId } = useParams(); // get horse by ID - Returns an object of key/value pairs of the dynamic params from the current URL that were matched by the routes. Child routes inherit all params from their parent routes.
   const navigate = useNavigate();
+  const fetchHorseDetails = useStore((store) => store.fetchHorseDetails);
+  const horseDetails = useStore((store) => store.horseDetails);
+  const setOwner = useStore((store) => store.setOwner);
+  const setHorseName = useStore((store) => store.setHorseName);
+  const setClippedStatus = useStore((store) => store.setClippedStatus);
 
-  // state for horse info
-  const [horse_name, setHorseName] = useState('');
-  const [owner, setOwner] = useState('');
-  const [clipped_status, setClippedStatus] = useState(false);
+  const { owner, horse_name, clipped_status } = horseDetails;
+
+  const clippedStatusAsBoolean = clipped_status === 1;
 
   // fetch horse info
   useEffect(() => {
-    axios.get(`/api/horse.router/${horseId}`)
-      .then((response) => {
-        const horse = response.data;
-        setHorseName(horse.horse_name);
-        setOwner(horse.owner);
-        setClippedStatus(horse.clipped_status);
-      })
-      .catch((error) => {
-        console.error('Error fetching horse details:', error);
-      });
+    fetchHorseDetails(horseId);
   }, [horseId]);
 
   // handle form submission
@@ -30,7 +26,11 @@ const UpdateHorse = () => {
     e.preventDefault();
 
     try {
-      await axios.put(`/api/horse.router/${horseId}`, { horse_name, owner, clipped_status });
+      await axios.put(`/api/horse.router/${horseId}`, {
+        horse_name,
+        owner,
+        clipped_status,
+      });
       navigate('/admin'); // redirect to admin dashboard
     } catch (error) {
       console.error('Error updating horse:', error);
@@ -64,14 +64,16 @@ const UpdateHorse = () => {
           Clipped:
           <input
             type="checkbox"
-            checked={clipped_status}
-            onChange={() => setClippedStatus(!clipped_status)}
+            checked={clippedStatusAsBoolean}
+            onChange={() => setClippedStatus(!clippedStatusAsBoolean)}
           />
         </label>
 
         {/* update or cancel buttons */}
         <button type="submit">Update Horse</button>
-        <button type="button" onClick={() => navigate('/admin')}>Cancel</button>
+        <button type="button" onClick={() => navigate('/admin')}>
+          Cancel
+        </button>
       </form>
     </div>
   );
