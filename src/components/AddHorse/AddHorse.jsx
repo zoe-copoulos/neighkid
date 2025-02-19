@@ -3,7 +3,7 @@ import useStore from '../../zustand/store';
 
 const AddHorse = () => {
   const navigate = useNavigate();
-  
+
   // Zustand state and actions
   const addHorse = useStore((store) => store.addHorse);
   const horseDetails = useStore((store) => store.horseDetails);

@@ -11,11 +11,11 @@ const UpdateHorse = () => {
   const setOwner = useStore((store) => store.setOwner);
   const setHorseName = useStore((store) => store.setHorseName);
   const setClippedStatus = useStore((store) => store.setClippedStatus);
-  
+
   const { owner, horse_name, clipped_status } = horseDetails;
-  
+
   const clippedStatusAsBoolean = clipped_status === 1;
-  
+
   // fetch horse info
   useEffect(() => {
     fetchHorseDetails(horseId);

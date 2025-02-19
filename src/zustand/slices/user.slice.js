@@ -5,7 +5,6 @@ import axios from 'axios';
 // inside every request's header
 axios.defaults.withCredentials = true;
 
-
 const createUserSlice = (set, get) => ({
   user: {},
   authErrorMessage: '',
@@ -16,7 +15,7 @@ const createUserSlice = (set, get) => ({
       set({ user: data });
     } catch (err) {
       console.log('fetchUser error:', err);
-      set({user : {}});
+      set({ user: {} });
     }
   },
   register: async (newUserCredentials) => {
@@ -28,13 +27,15 @@ const createUserSlice = (set, get) => ({
       get().logIn(newUserCredentials);
     } catch (err) {
       console.log('register error:', err);
-      get().setAuthErrorMessage('Oops! Registration failed. That username might already be taken. Try again!');
+      get().setAuthErrorMessage(
+        'Oops! Registration failed. That username might already be taken. Try again!'
+      );
     }
   },
   logIn: async (userCredentials) => {
     // Logs in an existing user by sending a POST request
     // to /api/user/login and then retrieves their data.
-    get().setAuthErrorMessage('')
+    get().setAuthErrorMessage('');
     try {
       await axios.post('/api/user/login', userCredentials);
       get().fetchUser();
@@ -43,28 +44,31 @@ const createUserSlice = (set, get) => ({
       if (err.response.status === 401) {
         // 401 is the status code sent from passport if user isn't in the database or
         // if the username and password don't match in the database, so:
-        get().setAuthErrorMessage('Oops! Login failed. You have entered an invalid username or password. Try again!');
+        get().setAuthErrorMessage(
+          'Oops! Login failed. You have entered an invalid username or password. Try again!'
+        );
       } else {
         // Got an error that wasn't status 401, so we'll show a more generic error:
-        get().setAuthErrorMessage('Oops! Login failed. It might be our fault. Try again!');
+        get().setAuthErrorMessage(
+          'Oops! Login failed. It might be our fault. Try again!'
+        );
       }
     }
   },
-  logOut : async () => {
+  logOut: async () => {
     // Logs out the current user by sending a POST request to
     // /api/user/logout, and then clears their data.
     try {
       await axios.post('/api/user/logout');
-      set({user : {}});
+      set({ user: {} });
     } catch (err) {
       console.log('logOut error:', err);
     }
   },
   setAuthErrorMessage: (message) => {
     // Sets an error message for authentication-related issues.
-    set({authErrorMessage : message})
-  }
-})
-
+    set({ authErrorMessage: message });
+  },
+});
 
 export default createUserSlice;

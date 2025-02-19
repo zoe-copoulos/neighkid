@@ -9,7 +9,9 @@ router.get('/', (req, res) => {
   let recommendation = '';
 
   if (temperature < 10) {
-    recommendation = isClipped ? 'Heavyweight + Stable Blanket' : 'Heavyweight + Layer';
+    recommendation = isClipped
+      ? 'Heavyweight + Stable Blanket'
+      : 'Heavyweight + Layer';
   } else if (temperature < 20) {
     recommendation = isClipped ? 'Heavyweight' : 'Medium or Heavyweight';
   } else if (temperature < 30) {
