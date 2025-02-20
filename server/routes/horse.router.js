@@ -81,4 +81,27 @@ router.put('/:id', async (req, res) => {
   }
 });
 
+// DELETE horse by id
+router.delete('/:id', async (req, res) => {
+  const { id } = req.params;
+
+  console.log(`Deleting horse with ID: ${id}`);
+
+  const queryText = `DELETE FROM "horse" WHERE id = $1;`;
+
+  try {
+    const result = await pool.query(queryText, [id]);
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ error: "Horse not found" });
+    }
+
+    console.log(`Horse deleted successfully: ${id}`);
+    res.sendStatus(200);
+  } catch (error) {
+    console.error('Error deleting horse:', error);
+    res.sendStatus(500);
+  }
+});
+
 module.exports = router;

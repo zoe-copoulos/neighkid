@@ -72,6 +72,14 @@ const createHorseSlice = (set, get) => ({
       },
     }));
   },
+  deleteHorse: async (horseId) => {
+    try {
+      await axios.delete(`/api/horse/${horseId}`);
+      get().fetchHorses(); // refresh horses after deletion
+    } catch (error) {
+      console.error('Error deleting horse:', error);
+    }
+  },
 });
 
 export default createHorseSlice;

@@ -11,6 +11,7 @@ const UpdateHorse = () => {
   const setOwner = useStore((store) => store.setOwner);
   const setHorseName = useStore((store) => store.setHorseName);
   const setClippedStatus = useStore((store) => store.setClippedStatus);
+  const deleteHorse = useStore((store) => store.deleteHorse);
 
   const { owner, horse_name, clipped_status } = horseDetails;
 
@@ -34,6 +35,18 @@ const UpdateHorse = () => {
       navigate('/admin'); // redirect to admin dashboard
     } catch (error) {
       console.error('Error updating horse:', error);
+    }
+  };
+
+  // handle delete horse
+  const handleDelete = async () => {
+    if (window.confirm(`Are you sure you want to delete ${horse_name}?`)) {
+      try {
+        await deleteHorse(horseId);
+        navigate('/admin'); // Redirect to admin dashboard after deletion
+      } catch (error) {
+        console.error('Error deleting horse:', error);
+      }
     }
   };
 
@@ -69,10 +82,13 @@ const UpdateHorse = () => {
           />
         </label>
 
-        {/* update or cancel buttons */}
+        {/* update, cancel, delete buttons */}
         <button type="submit">Update Horse</button>
         <button type="button" onClick={() => navigate('/admin')}>
           Cancel
+        </button>
+        <button type="button" onClick={handleDelete} style={{ background: 'red', color: 'white' }}>
+          Delete Horse
         </button>
       </form>
     </div>
