@@ -3,6 +3,7 @@ const encryptLib = require('../modules/encryption');
 const pool = require('../modules/pool');
 const userStrategy = require('../strategies/user.strategy');
 
+
 const router = express.Router();
 
 // If the request came from an authenticated user, this route
@@ -31,22 +32,21 @@ router.post('/register', (req, res, next) => {
   `;
   const sqlValues = [username, hashedPassword];
 
-  pool
-    .query(sqlText, sqlValues)
+  pool.query(sqlText, sqlValues)
     .then(() => {
-      res.sendStatus(201);
+      res.sendStatus(201)
     })
     .catch((dbErr) => {
       console.log('POST /api/user/register error: ', dbErr);
       res.sendStatus(500);
     });
-});
+  });  
 
 // Handles the logic for logging in a user. When this route receives
 // a request, it runs a middleware function that leverages the Passport
 // library to instantiate a session if the request body's username and
 // password are correct.
-// You can find this middleware function in /server/strategies/user.strategy.js.
+  // You can find this middleware function in /server/strategies/user.strategy.js.
 router.post('/login', userStrategy.authenticate('local'), (req, res) => {
   res.sendStatus(200);
 });
@@ -55,11 +55,14 @@ router.post('/login', userStrategy.authenticate('local'), (req, res) => {
 router.post('/logout', (req, res, next) => {
   // Use passport's built-in method to log out the user.
   req.logout((err) => {
-    if (err) {
-      return next(err);
+    if (err) { 
+      return next(err); 
     }
     res.sendStatus(200);
   });
 });
 
+
 module.exports = router;
+
+
