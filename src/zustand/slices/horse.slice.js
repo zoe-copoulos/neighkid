@@ -22,21 +22,22 @@ const createHorseSlice = (set, get) => ({
   setTemperature: (newTemperature) => {
     set({ temperature: newTemperature });
   },
-  selectedHorse: '',
-  setSelectedHorse: (newSelectedHorse) => {
-    set({ selectedHorse: newSelectedHorse });
+  selectedHorseId: 0,
+  setSelectedHorseId: (id) => {
+    set({ selectedHorseId: Number(id) });
   },
   recommendation: '',
   fetchRecommendation: async () => {
-    const { temperature, selectedHorse } = get();
+    const { temperature, selectedHorseId } = get();
 
     try {
       const response = await axios.get(
-        `/api/blanket-recommendation?temp=${temperature}&horse=${selectedHorse}`
+        `/api/blanket-recommendation?temp=${temperature}&horseId=${selectedHorseId}`
       );
       set({ recommendation: response.data.recommendation });
     } catch (error) {
       console.error('Error fetching recommendation:', error);
+      // 🖕
     }
   },
   fetchHorseDetails: async (horseId) => {

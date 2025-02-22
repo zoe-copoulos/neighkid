@@ -93,7 +93,7 @@ router.delete('/:id', async (req, res) => {
     const result = await pool.query(queryText, [id]);
 
     if (result.rowCount === 0) {
-      return res.status(404).json({ error: "Horse not found" });
+      return res.status(404).json({ error: 'Horse not found' });
     }
 
     console.log(`Horse deleted successfully: ${id}`);

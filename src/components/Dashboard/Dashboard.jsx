@@ -8,9 +8,9 @@ const Dashboard = () => {
   const fetchHorses = useStore((store) => store.fetchHorses);
   const horses = useStore((store) => store.horses);
   const temperature = useStore((store) => store.temperature);
-  const selectedHorse = useStore((store) => store.selectedHorse);
+  const selectedHorseId = useStore((store) => store.selectedHorseId);
   const setTemperature = useStore((store) => store.setTemperature);
-  const setSelectedHorse = useStore((store) => store.setSelectedHorse);
+  const setSelectedHorseId = useStore((store) => store.setSelectedHorseId);
 
   useEffect(() => {
     fetchHorses();
@@ -24,8 +24,8 @@ const Dashboard = () => {
     <div className="p-6">
       <h1>Dashboard</h1>
       <select
-        onChange={(e) => setSelectedHorse(e.target.value)}
-        value={selectedHorse}
+        onChange={(e) => setSelectedHorseId(e.target.value)}
+        value={selectedHorseId}
       >
         <option value="">Select a horse</option>
         {horses.map((horse) => (

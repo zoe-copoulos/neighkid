@@ -16,6 +16,8 @@ import AddHorse from '../AddHorse/AddHorse';
 import UpdateHorse from '../UpdateHorse/UpdateHorse';
 import UpdateHorseButton from '../UpdateHorseButton/UpdateHorseButton';
 import AddHorseButton from '../AddHorseButton/AddHorseButton';
+import '/src/styles/global.css';
+
 
 function App() {
   const user = useStore((state) => state.user);

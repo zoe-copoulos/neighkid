@@ -36,10 +36,13 @@ main {
 }
 
 header, footer {
-  display: flex;
-  flex-basis: 6em;
-  align-items: center;
-  justify-content: space-between;
+ font-family: 'Merriweather', serif; 
+  font-weight: 700; 
+  font-size: 28px; 
+  background-color: #d4e4f0;
+  color: #2c3e50;
+  padding: 15px 30px;
+  border-bottom: 3px solid #c0d3e5;
 }
 
 /* Nav Styles: */
