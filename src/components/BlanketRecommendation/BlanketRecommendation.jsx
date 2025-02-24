@@ -6,15 +6,16 @@ const BlanketRecommendation = () => {
   const recommendation = useStore((store) => store.recommendation);
   const fetchRecommendation = useStore((store) => store.fetchRecommendation);
   const loading = useStore((store) => store.loading);
+  const temperature = useStore((store) => store.temperature);
   const error = useStore((store) => store.error);
-  const weatherData = useStore((store) => store.weatherData);
+  const zip = useStore((store) => store.zip);
   const selectedHorseId = useStore((store) => store.selectedHorseId);
 
   useEffect(() => {
-    if (weatherData?.temperature && selectedHorseId) {
+    if (zip && selectedHorseId) {
       fetchRecommendation();
     }
-  }, [weatherData, selectedHorseId]);
+  }, [zip, selectedHorseId]);
 
   if (loading) {
     return <p>Loading recommendation...</p>;
@@ -27,7 +28,9 @@ const BlanketRecommendation = () => {
   return (
     <div className="p-6">
       <h1>Blanket Recommendation</h1>
+      <p>Temperature: {Math.round(temperature)}°F</p>
       <p>Recommended blanket: {recommendation}</p>
+  
     </div>
   );
 };

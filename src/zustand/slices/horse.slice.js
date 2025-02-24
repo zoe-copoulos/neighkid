@@ -18,24 +18,25 @@ const createHorseSlice = (set, get) => ({
       console.error('Error adding horse:', error);
     }
   },
-  // temperature: '',
-  // setTemperature: (newTemperature) => {
-  //   set({ temperature: newTemperature });
-  // },
-  //once again terrified to forget an earlier rabbit hole if I am barking up the wrong tree with not needing these
+  zip: '',
+  setZip: (newZip) => {
+    set({ zip: newZip });
+  },
+ 
   selectedHorseId: 0,
   setSelectedHorseId: (id) => {
     set({ selectedHorseId: Number(id) });
   },
   recommendation: '',
+  temperature: null,
   fetchRecommendation: async () => {
-    const { weatherData , selectedHorseId } = get();
+    const { zip , selectedHorseId  } = get();
 
     try {
       const response = await axios.get(
-        `/api/blanket-recommendation?temp=${weatherData.temperature}&horseId=${selectedHorseId}`
+        `/api/blanket-recommendation?zip=${zip}&horseId=${selectedHorseId}`
       );
-      set({ recommendation: response.data.recommendation });
+      set({ recommendation: response.data.recommendation , temperature: response.data.temperature });
     } catch (error) {
       console.error('Error fetching recommendation:', error);
       // 🖕

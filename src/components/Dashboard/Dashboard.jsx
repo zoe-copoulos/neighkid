@@ -9,15 +9,14 @@ const Dashboard = () => {
   const fetchHorses = useStore((store) => store.fetchHorses);
   const horses = useStore((store) => store.horses);
   const selectedHorseId = useStore((store) => store.selectedHorseId);
-  const setTemperature = useStore((store) => store.setTemperature);
+  const setZip = useStore((store) => store.setZip);
+  const zip = useStore((store) => store.zip);
   const setSelectedHorseId = useStore((store) => store.setSelectedHorseId);
   const fetchWeather = useStore((store) => store.fetchWeather);
   const weatherData = useStore((store) => store.weatherData);
   const loading = useStore((store) => store.loading); // Add loading state
   const error = useStore((store) => store.error); // Add error state
 
-  // Local state for zip code
-  const [zipCode, setZipCode] = useState('');
 
   // Fetch horses on component mount
   useEffect(() => {
@@ -26,8 +25,8 @@ const Dashboard = () => {
 
   // Handle fetching weather data
   const handleFetchWeather = () => {
-    if (zipCode) {
-      fetchWeather(zipCode); // Fetch weather data by zip code
+    if (zip) {
+      fetchWeather(zip); // Fetch weather data by zip code
     } else {
       alert('Please enter a zip code');
     }
@@ -40,8 +39,8 @@ const Dashboard = () => {
       return;
     }
 
-    if (!weatherData || !weatherData.temperature) {
-      alert('Please fetch weather data');
+    if (!zip) {
+      alert('Please enter a valid zip code');
       return;
     }
 
@@ -77,23 +76,23 @@ const Dashboard = () => {
         <label>Enter Zip Code:</label>
         <input
           type="text"
-          value={zipCode}
-          onChange={(e) => setZipCode(e.target.value)}
+          value={zip}
+          onChange={(e) => setZip(e.target.value)}
           placeholder="e.g. 55406"
         />
-        <button onClick={handleFetchWeather}>Get Weather</button>
+        {/* <button onClick={handleFetchWeather}>Get Weather</button> */}
       </div>
 
       {/* show weather data */}
       {loading && <p>Loading weather data...</p>}
       {error && <p style={{ color: 'red' }}>{error}</p>}
-      {weatherData && weatherData.temperature(
+      {weatherData && weatherData.temperature && (
         <div>
           <p>Temperature: {weatherData.temperature}°F</p>
         </div>
       )}
 
-      <button onClick={handleSubmit} disabled={!weatherData || !selectedHorseId}>
+      <button onClick={handleSubmit} disabled={!zip || !selectedHorseId}>
         Get Recommendation
       </button>
     </div>
