@@ -14,8 +14,8 @@ import BlanketRecommendation from '../BlanketRecommendation/BlanketRecommendatio
 import Dashboard from '../Dashboard/Dashboard';
 import AddHorse from '../AddHorse/AddHorse';
 import UpdateHorse from '../UpdateHorse/UpdateHorse';
-import UpdateHorseButton from '../UpdateHorseButton/UpdateHorseButton';
-import AddHorseButton from '../AddHorseButton/AddHorseButton';
+// import UpdateHorseButton from '../UpdateHorseButton/UpdateHorseButton';
+// import AddHorseButton from '../AddHorseButton/AddHorseButton';
 import '/src/styles/global.css';
 
 

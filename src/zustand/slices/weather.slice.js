@@ -1,32 +1,33 @@
 import axios from 'axios';
 
-const createWeatherSlice = (set, get) => ({
+const createWeatherSlice = (set) => ({
   // state for weather
   weatherData: null,
   loading: false,
   error: null,
 
-  // fetch weather data from OpenWeatherMap API
-  fetchWeather: async (location) => {
+  // fetch weather data from backend
+  fetchWeather: async (zipCode) => {
+    if (!zipCode) {
+      console.error("Zip code missing");
+      set({ error: "Zip code required", loading: false });
+      return
+    }
     set({ loading: true, error: null }); // Set loading state
 
     try {
-      const apiKey = process.env.REACT_APP_OPENWEATHER_API_KEY; // API key in .env file
-      const response = await axios.get(
-        `https://api.openweathermap.org/data/2.5/weather?q=${location}&appid=${apiKey}&units=imperial` // in fahrenheit
-      );
-
-      // extract weather data
-      const weatherData = {
-        temperature: response.data.main.temp, // temp
-      };
-
-      set({ weatherData, loading: false }); // update state with weather data
+      const response = await axios.get(`/api/weather?zip=${zipCode}`); 
+      // const temperature = response.data.temperature;
+      // Update state with temperature
+      //commented out because I don't think I need these but am terrified to forget an earlier rabbit hole
+      set({ weatherData: { temperature }, loading: false });
     } catch (error) {
       console.error('Error fetching weather data:', error);
       set({ error: 'Failed to fetch weather data. Please try again.', loading: false });
     }
   },
+
+  // clear weather data
   clearWeatherData: () => {
     set({ weatherData: null, error: null });
   },

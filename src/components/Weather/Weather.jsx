@@ -1,16 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import useStore from '../store/useStore';
 
 const WeatherComponent = () => {
   const { weatherData, loading, error, fetchWeather, clearWeatherData } = useStore();
-  const [location, setLocation] = useState('');
+  const [zipCode, setZipCode] = useState('');
 
   const handleFetchWeather = () => {
-    if (location) {
-      fetchWeather(location);
+    if (zipCode) {
+      fetchWeather(zipCode);
     } else {
-      alert('Please enter a location.');
-    }
+      alert('Please enter a zip code');
+    } 
   };
 
   return (
@@ -20,9 +20,9 @@ const WeatherComponent = () => {
         <label>Enter Location:</label>
         <input
           type="text"
-          placeholder="e.g., New York"
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
+          placeholder="e.g., 55406"
+          value={zipCode}
+          onChange={(e) => setZipCode(e.target.value)}
         />
         <button onClick={handleFetchWeather}>Get Weather</button>
         <button onClick={clearWeatherData}>Clear Weather Data</button>
