@@ -21,7 +21,9 @@ const Dashboard = () => {
   // Fetch horses on component mount
   useEffect(() => {
     fetchHorses();
-  }, [fetchHorses]);
+    setSelectedHorseId('');  
+    setZip('');              
+  }, [fetchHorses, setSelectedHorseId, setZip]);
 
   // Handle fetching weather data
   const handleFetchWeather = () => {
