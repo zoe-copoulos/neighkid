@@ -15,10 +15,10 @@ const AdminDashboard = () => {
 
   return (
     <Box sx={{ p: 6 }}>
-      <Typography variant="h4" gutterBottom>
-        Admin Dashboard
+      <Typography variant="h5" gutterBottom>
+        Welcome, barn manager!
       </Typography>
-
+<br></br>
       <Button 
         variant="contained" 
         color="primary" 

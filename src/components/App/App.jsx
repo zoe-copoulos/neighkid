@@ -22,7 +22,10 @@ const darkTheme = createTheme({
   palette: {
     mode: 'dark',
     primary: {
-      main: '#20c997', // Custom green
+      main: '#737AFF', // Purple (matching logo)
+    },
+    secondary: {
+      main: '#FB52FF', // Pink accent (matching logo)
     },
     background: {
       default: '#121212', // Dark background

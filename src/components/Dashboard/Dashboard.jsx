@@ -53,8 +53,8 @@ const Dashboard = () => {
     <Container maxWidth="sm" sx={{ mt: 5 }}>
       <Card sx={{ p: 3, boxShadow: 3, borderRadius: 2 }}>
         <CardContent>
-          <Typography variant="h4" gutterBottom>
-            Dashboard
+          <Typography variant="h5" gutterBottom>
+            Welcome!
           </Typography>
 
           {/* Select Horse */}
