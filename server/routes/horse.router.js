@@ -32,13 +32,16 @@ router.get('/:id', (req, res) => {
 
 // POST horse
 router.post('/', async (req, res) => {
-  const { horse_name, owner, clipped_status } = req.body;
+  const { horse_name, owner, clipped_status, pic } = req.body;
+  if (!pic) {
+    pic = '/images/headclipart.jpg'; // Path to default image
+  }
   try {
     await pool.query(
       `INSERT INTO "horse"
-       (horse_name, owner, clipped_status)
-      VALUES ($1, $2, $3)`,
-      [horse_name, owner, clipped_status]
+       (horse_name, owner, clipped_status, pic)
+      VALUES ($1, $2, $3, $4)`,
+      [horse_name, owner, clipped_status, pic]
     );
     res.sendStatus(201);
   } catch (err) {
@@ -50,11 +53,11 @@ router.post('/', async (req, res) => {
 // PUT update horse by id
 router.put('/:id', async (req, res) => {
   const { id } = req.params;
-  const { horse_name, owner, clipped_status } = req.body;
+  const { horse_name, owner, clipped_status, pic } = req.body;
 
   console.log(`Updating horse with ID: ${id}`);
   console.log(
-    `New values - Name: ${horse_name}, Owner: ${owner}, Clipped: ${clipped_status}`
+    `New values - Name: ${horse_name}, Owner: ${owner}, Clipped: ${clipped_status}, ${pic}`
   );
 
   // Ensure clipped_status is stored as 1 or 0
@@ -62,8 +65,8 @@ router.put('/:id', async (req, res) => {
 
   const queryText = `
     UPDATE "horse"
-    SET horse_name = $1, owner = $2, clipped_status = $3
-    WHERE id = $4;
+    SET horse_name = $1, owner = $2, clipped_status = $3, pic=$4
+    WHERE id = $5;
   `;
 
   try {
@@ -72,6 +75,7 @@ router.put('/:id', async (req, res) => {
       owner,
       clippedStatusValue,
       id,
+      pic,
     ]);
     console.log(`Update result:`, result);
     res.sendStatus(200);

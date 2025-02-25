@@ -15,8 +15,9 @@ const AdminDashboard = () => {
 
   return (
     <Box sx={{ p: 6 }}>
+      <br></br>
       <Typography variant="h5" gutterBottom>
-        Welcome, barn manager!
+        Welcome, Barn Manager!
       </Typography>
 <br></br>
       <Button 
@@ -35,8 +36,8 @@ const AdminDashboard = () => {
               <CardMedia
                 component="img"
                 height="140"
-                image={`/assets/horses/${horse.horse_name.toLowerCase()}.jpg`} // Ensure images exist
-                alt={horse.horse_name}
+                image={horse.pic} 
+                alt={'images/Neighkid_transparent.png'}
                 sx={{ objectFit: "cover" }} // Ensures images are not tiny
               />
               <CardContent>
@@ -45,8 +46,8 @@ const AdminDashboard = () => {
                 <Typography variant="body2">Clipped: {horse.clipped_status ? 'Yes' : 'No'}</Typography>
               </CardContent>
               <Button 
-                variant="outlined" 
-                sx={{ m: 1, color: "#20c997", borderColor: "#20c997" }}
+                variant="contained" 
+                sx={{ m: 1, color: "white", borderColor: "#20c997" }}
                 onClick={() => navigate(`/admin/update-horse/${horse.id}`)}
               >
                 Edit

@@ -5,6 +5,7 @@ const createHorseSlice = (set, get) => ({
   fetchHorses: async () => {
     try {
       const response = await axios.get('/api/horse');
+      console.log("Fetched horses:", response.data);
       set({ horses: response.data });
     } catch (error) {
       console.error('Error fetching horses:', error);
@@ -53,6 +54,7 @@ const createHorseSlice = (set, get) => ({
     owner: '',
     clipped_status: 0,
     horse_name: '',
+    pic: '',
   },
   setHorseDetails: (horse) => {
     set({ horseDetails: horse });
@@ -83,6 +85,9 @@ const createHorseSlice = (set, get) => ({
       console.error('Error deleting horse:', error);
     }
   },
+  setPic: (newPic) => set((state)=>({
+    horseDetails: {...state.horseDetails, pic },
+  }))
 });
 
 export default createHorseSlice;
