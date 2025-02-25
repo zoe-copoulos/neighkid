@@ -4,9 +4,11 @@ import {
   Route,
   Navigate
 } from "react-router-dom";
-
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
 import useStore from '../../zustand/store';
 import Nav from '../Nav/Nav';
+import Header from '../Header/Header';
 import LoginPage from '../LoginPage/LoginPage';
 import RegisterPage from '../RegisterPage/RegisterPage';
 import AdminDashboard from '../AdminDashboard/AdminDashboard';
@@ -14,8 +16,38 @@ import BlanketRecommendation from '../BlanketRecommendation/BlanketRecommendatio
 import Dashboard from '../Dashboard/Dashboard';
 import AddHorse from '../AddHorse/AddHorse';
 import UpdateHorse from '../UpdateHorse/UpdateHorse';
-// import UpdateHorseButton from '../UpdateHorseButton/UpdateHorseButton';
-// import AddHorseButton from '../AddHorseButton/AddHorseButton';
+
+// 🎨 Create a Dark Theme
+const darkTheme = createTheme({
+  palette: {
+    mode: 'dark',
+    primary: {
+      main: '#20c997', // Custom green
+    },
+    background: {
+      default: '#121212', // Dark background
+      paper: '#1e1e1e', // Slightly lighter for cards
+    },
+    text: {
+      primary: '#ffffff',
+      secondary: '#b0b0b0',
+    },
+  },
+  typography: {
+    fontFamily: 'Merriweather, sans-serif', 
+  },
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: '8px',
+          textTransform: 'none',
+          fontWeight: 'bold',
+        },
+      },
+    },
+  },
+});
 
 
 function App() {
@@ -27,11 +59,11 @@ function App() {
   }, [fetchUser]);
 
   return (
-    <>
-      <header>
-        <h1>Neighkid</h1>
-        <Nav />
-      </header>
+    <ThemeProvider theme={darkTheme}>
+      <CssBaseline /> {/* Ensures global dark styles are applied */}
+      
+      <Header />
+      
       <main>
         <Routes>
           {/* homepage or login depending on auth */}
@@ -78,20 +110,6 @@ function App() {
                   Coincidentally, great intelligence is only loosely connected to being a good programmer.
                 </p>
                 <p>
-                  What? You don’t have to be superintelligent?
-                </p>
-                <p>
-                  No, you don’t. Nobody is really smart enough to program computers.
-                  Fully understanding an average program requires an almost limitless capacity
-                  to absorb details and an equal capacity to comprehend them all at the same time.
-                  The way you focus your intelligence is more important than how much intelligence you have…
-                </p>
-                <p>
-                  …most of programming is an attempt to compensate for the strictly limited size of our skulls.
-                  The people who are the best programmers are the people who realize how small their brains are.
-                  They are humble. The people who are the worst at programming are the people who refuse to
-                  accept the fact that their brains aren’t equal to the task.
-                  Their egos keep them from being great programmers.
                   The more you learn to compensate for your small brain, the better a programmer you’ll be.
                   <span className="squiggle"> The more humble you are, the faster you’ll improve.</span>
                 </p>
@@ -106,10 +124,11 @@ function App() {
           <Route path="*" element={<h2>404 Page Not Found</h2>} />
         </Routes>
       </main>
+      
       <footer>
         <p>Copyright © {new Date().getFullYear()}</p>
       </footer>
-    </>
+    </ThemeProvider>
   );
 }
 

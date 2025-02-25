@@ -1,53 +1,61 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import useStore from '../../zustand/store';
+import { Box, Button } from '@mui/material';
 
 function Nav() {
   const user = useStore((store) => store.user);
-  const logOut = useStore((store) => store.logOut); //logOut function from Zustand
+  const logOut = useStore((store) => store.logOut);
+  const navigate = useNavigate();
 
   return (
-    <nav>
-      <ul>
-        {
-          // User is not logged in, render these links:
-          !user.id && (
-            <>
-              <li>
-                <NavLink to="/login">Login</NavLink>
-              </li>
-              <li>
-                <NavLink to="/registration">Register</NavLink>
-              </li>
-            </>
-          )
-        }
-        {
-          // User is logged in, render these links:
-          user.id && (
-            <>
-              <li>
-                <NavLink to="/">Home</NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    logOut(); // calls logOut in Zustand
-                  }}
-                >
-                  Log Out
-                </NavLink>
-              </li>
-            </>
-          )
-        }
-        {/* Show these links regardless of auth status: */}
-        <li>
-          <NavLink to="/about">About</NavLink>
-        </li>
-      </ul>
-    </nav>
+    <Box sx={{ display: "flex", gap: 2 }}>
+      {/* About Link */}
+      <Button
+        component={NavLink}
+        to="/about"
+        sx={{ color: "white" }}
+      >
+        About
+      </Button>
+
+      {!user.id ? (
+        <>
+          <Button
+            component={NavLink}
+            to="/login"
+            sx={{ color: "white" }}
+          >
+            Login
+          </Button>
+          <Button
+            component={NavLink}
+            to="/registration"
+            sx={{ color: "white" }}
+          >
+            Register
+          </Button>
+        </>
+      ) : (
+        <>
+          <Button
+            component={NavLink}
+            to="/"
+            sx={{ color: "white" }}
+          >
+            Home
+          </Button>
+          <Button
+            sx={{ color: "white" }}
+            onClick={() => {
+              logOut();
+              navigate('/login'); // Redirect to login after logout
+            }}
+          >
+            Log Out
+          </Button>
+        </>
+      )}
+    </Box>
   );
 }
 
