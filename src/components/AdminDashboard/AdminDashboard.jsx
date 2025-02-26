@@ -7,7 +7,6 @@ const AdminDashboard = () => {
   const fetchHorses = useStore((store) => store.fetchHorses);
   const horses = useStore((store) => store.horses);
   const navigate = useNavigate();
-  const user = useStore((store) => store.user);
 
   useEffect(() => {
     fetchHorses();
@@ -15,11 +14,10 @@ const AdminDashboard = () => {
 
   return (
     <Box sx={{ p: 6 }}>
-      <br></br>
       <Typography variant="h5" gutterBottom>
         Welcome, Barn Manager!
       </Typography>
-<br></br>
+
       <Button 
         variant="contained" 
         color="primary" 
@@ -32,13 +30,13 @@ const AdminDashboard = () => {
       <Grid container spacing={3}>
         {horses.map((horse) => (
           <Grid item xs={12} sm={6} md={4} key={horse.id}>
-            <Card sx={{ background: "#1e1e1e", color: "white", padding: 1 }}>
+            <Card sx={{ background: "#1e1e1e", color: "white", borderRadius: 2 }}>
               <CardMedia
                 component="img"
-                height="140"
-                image={horse.pic ||'images/headclipart.jpg'} 
-                alt={horse.name}
-                sx={{ objectFit: "cover" }} // Ensures images are not tiny
+                height="275"
+                image={horse.pic || '/images/headclipart.jpg'} 
+                alt={horse.horse_name}
+                sx={{ objectFit: "cover", borderRadius: "8px 8px 0 0" }} // Rounded top corners
               />
               <CardContent>
                 <Typography variant="h6">{horse.horse_name}</Typography>
@@ -47,7 +45,7 @@ const AdminDashboard = () => {
               </CardContent>
               <Button 
                 variant="contained" 
-                sx={{ m: 1, color: "white", borderColor: "#20c997" }}
+                sx={{ m: 1, bgcolor: "primary", '&:hover': { bgcolor: "secondary" } }}
                 onClick={() => navigate(`/admin/update-horse/${horse.id}`)}
               >
                 Edit

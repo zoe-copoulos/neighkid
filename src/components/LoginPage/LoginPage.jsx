@@ -35,8 +35,8 @@ function LoginPage() {
           color: 'white'
         }}
       >
-        <Typography variant="h4" gutterBottom>
-          Login
+        <Typography variant="h5" gutterBottom>
+          Welcome to Neighkid!
         </Typography>
 
         {errorMessage && (
