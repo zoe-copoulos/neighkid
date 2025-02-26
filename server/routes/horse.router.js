@@ -33,9 +33,6 @@ router.get('/:id', (req, res) => {
 // POST horse
 router.post('/', async (req, res) => {
   const { horse_name, owner, clipped_status, pic } = req.body;
-  if (!pic) {
-    pic = '/images/headclipart.jpg'; // Path to default image
-  }
   try {
     await pool.query(
       `INSERT INTO "horse"

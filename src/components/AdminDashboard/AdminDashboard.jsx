@@ -36,8 +36,8 @@ const AdminDashboard = () => {
               <CardMedia
                 component="img"
                 height="140"
-                image={horse.pic} 
-                alt={'images/Neighkid_transparent.png'}
+                image={horse.pic ||'images/headclipart.jpg'} 
+                alt={horse.name}
                 sx={{ objectFit: "cover" }} // Ensures images are not tiny
               />
               <CardContent>
