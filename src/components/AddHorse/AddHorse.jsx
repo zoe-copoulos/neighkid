@@ -1,6 +1,14 @@
 import { useNavigate } from 'react-router-dom';
 import useStore from '../../zustand/store';
-import { TextField, Button, Typography, Box, Checkbox, FormControlLabel, Paper } from '@mui/material';
+import {
+  TextField,
+  Button,
+  Typography,
+  Box,
+  Checkbox,
+  FormControlLabel,
+  Paper,
+} from '@mui/material';
 
 const AddHorse = () => {
   const navigate = useNavigate();
@@ -28,11 +36,23 @@ const AddHorse = () => {
 
   return (
     <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5 }}>
-      <Paper sx={{ p: 4, width: 400, backgroundColor: "#1e1e1e", color: "white", borderRadius: 2 }}>
+      <Paper
+        sx={{
+          p: 4,
+          width: 400,
+          backgroundColor: '#1e1e1e',
+          color: 'white',
+          borderRadius: 2,
+        }}
+      >
         <Typography variant="h5" gutterBottom>
           Add Horse
         </Typography>
-        <Box component="form" onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <Box
+          component="form"
+          onSubmit={handleSubmit}
+          sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
+        >
           {/* Horse Name */}
           <TextField
             label="Horse Name"
@@ -40,10 +60,10 @@ const AddHorse = () => {
             onChange={(e) => setHorseName(e.target.value)}
             fullWidth
             required
-            InputLabelProps={{ style: { color: "#b0b0b0" } }}
-            sx={{ input: { color: "white" } }}
+            InputLabelProps={{ style: { color: '#b0b0b0' } }}
+            sx={{ input: { color: 'white' } }}
           />
-  
+
           {/* Owner Name */}
           <TextField
             label="Owner Name"
@@ -51,29 +71,33 @@ const AddHorse = () => {
             onChange={(e) => setOwner(e.target.value)}
             fullWidth
             required
-            InputLabelProps={{ style: { color: "#b0b0b0" } }}
-            sx={{ input: { color: "white" } }}
+            InputLabelProps={{ style: { color: '#b0b0b0' } }}
+            sx={{ input: { color: 'white' } }}
           />
-  
+
           {/* Clipped Status */}
           <FormControlLabel
             control={
               <Checkbox
                 checked={clipped_status === 1}
                 onChange={() => setClippedStatus(clipped_status === 0 ? 1 : 0)}
-                sx={{ color: "#20c997" }}
+                sx={{ color: '#20c997' }}
               />
             }
             label="Clipped"
-            sx={{ color: "white" }}
+            sx={{ color: 'white' }}
           />
-  
+
           {/* Submit & Cancel Buttons */}
           <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 2 }}>
             <Button type="submit" variant="contained" color="primary">
               Save
             </Button>
-            <Button variant="outlined" onClick={() => navigate('/admin')} sx={{ color: "secondary", borderColor: "secondary" }}>
+            <Button
+              variant="outlined"
+              onClick={() => navigate('/admin')}
+              sx={{ color: 'secondary', borderColor: 'secondary' }}
+            >
               Cancel
             </Button>
           </Box>
@@ -81,5 +105,5 @@ const AddHorse = () => {
       </Paper>
     </Box>
   );
-}
+};
 export default AddHorse;

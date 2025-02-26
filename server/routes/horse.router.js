@@ -71,8 +71,8 @@ router.put('/:id', async (req, res) => {
       horse_name,
       owner,
       clippedStatusValue,
-      id,
       pic,
+      id,
     ]);
     console.log(`Update result:`, result);
     res.sendStatus(200);

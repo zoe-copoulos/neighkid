@@ -1,6 +1,13 @@
 import { useState, useEffect } from 'react';
 import useStore from '../../zustand/store';
-import { Container, TextField, Button, Typography, Paper, Box } from '@mui/material';
+import {
+  Container,
+  TextField,
+  Button,
+  Typography,
+  Paper,
+  Box,
+} from '@mui/material';
 
 function RegisterPage() {
   const [username, setUsername] = useState('');
@@ -32,7 +39,7 @@ function RegisterPage() {
           alignItems: 'center',
           borderRadius: 3,
           backgroundColor: '#1e1e1e',
-          color: 'white'
+          color: 'white',
         }}
       >
         <Typography variant="h5" gutterBottom>

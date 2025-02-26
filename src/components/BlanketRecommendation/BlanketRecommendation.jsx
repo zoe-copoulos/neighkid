@@ -1,6 +1,14 @@
 import { useEffect } from 'react';
 import useStore from '../../zustand/store';
-import { Container, Typography, Card, CardContent, CircularProgress, Alert, Box } from '@mui/material';
+import {
+  Container,
+  Typography,
+  Card,
+  CardContent,
+  CircularProgress,
+  Alert,
+  Box,
+} from '@mui/material';
 
 const BlanketRecommendation = () => {
   const recommendation = useStore((store) => store.recommendation);
@@ -10,6 +18,7 @@ const BlanketRecommendation = () => {
   const error = useStore((store) => store.error);
   const zip = useStore((store) => store.zip);
   const selectedHorseId = useStore((store) => store.selectedHorseId);
+  const horseName = selectedHorseId.horse_name;
 
   useEffect(() => {
     if (zip && selectedHorseId) {
@@ -18,9 +27,16 @@ const BlanketRecommendation = () => {
   }, [zip, selectedHorseId]);
 
   return (
-    <Container sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mt: 5 }}>
-      <Typography variant="h5" gutterBottom>
-        Blanket Recommendation for {}
+    <Container
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        mt: 5,
+      }}
+    >
+      <Typography variant="h4" gutterBottom>
+        Blanket Recommendation
       </Typography>
 
       {/* Show loading spinner */}

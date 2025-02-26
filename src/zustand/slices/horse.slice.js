@@ -86,7 +86,7 @@ const createHorseSlice = (set, get) => ({
     }
   },
   setPic: (newPic) => set((state)=>({
-    horseDetails: {...state.horseDetails, pic },
+    horseDetails: {...state.horseDetails, pic: newPic },
   }))
 });
 
