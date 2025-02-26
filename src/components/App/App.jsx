@@ -107,18 +107,19 @@ function App() {
             exact path="/about"
             element={
               <>
-                <h2>About Page</h2>
+                <h2>About Neighkid</h2>
                 <p>
-                  Intelligence doesn’t seem like an aspect of personal character, and it isn’t.
-                  Coincidentally, great intelligence is only loosely connected to being a good programmer.
+                  Neighkid was conceived with the goal of helping horse owners and barn staff blanket smarter, 
+                  not harder.
                 </p>
                 <p>
-                  The more you learn to compensate for your small brain, the better a programmer you’ll be.
-                  <span className="squiggle"> The more humble you are, the faster you’ll improve.</span>
+                  Created by Zoe Copoulos, Neighkid's simple blanket recommendation logic uses real-time weather information
+                  to make blanketing choices stress-free and give you more time to enjoy your horse1
+                  <span className="squiggle"> </span>
                 </p>
-                <p>
+                {/* <p>
                   --From Steve McConnell's <em>Code Complete</em>.
-                </p>
+                </p> */}
               </>
             }
           />
