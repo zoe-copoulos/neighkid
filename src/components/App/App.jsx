@@ -17,7 +17,7 @@ import Dashboard from '../Dashboard/Dashboard';
 import AddHorse from '../AddHorse/AddHorse';
 import UpdateHorse from '../UpdateHorse/UpdateHorse';
 
-// 🎨 Create a Dark Theme
+// perhaps I ended up putting styling in every element because I could not figure it out 🤷‍♀️
 const darkTheme = createTheme({
   palette: {
     mode: 'dark',
