@@ -1,4 +1,4 @@
-<!-- # NeighKid 🐴
+# NeighKid 🐴
 
 A full-stack web application that provides intelligent horse blanket recommendations based on weather conditions and individual horse characteristics.
 
