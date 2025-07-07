@@ -1,70 +1,178 @@
-# Prime Solo Project - Starting Repo
+<!-- # NeighKid 🐴
 
-This version uses React, Zustand, Express, Passport, and PostgreSQL. (A full list of dependencies can be found in `package.json`.)
+A full-stack web application that provides intelligent horse blanket recommendations based on weather conditions and individual horse characteristics.
 
-## Prerequisites
+## 🌟 Features
 
-Before you get started, make sure you have the following software installed on your computer:
+- **Weather-Based Recommendations**: Get blanket suggestions based on current weather conditions using OpenWeather API
+- **Horse Management**: Add, view, edit, and delete horse profiles
+- **Clipped Status Tracking**: Track whether horses are clipped to provide more accurate recommendations
+- **User Authentication**: Secure user registration and login system
+- **Responsive Design**: Dark theme Material-UI interface
+- **Location-Based**: Uses zip code to fetch local weather data
 
-- [Node.js](https://nodejs.org/en)
-- [PostgreSQL](https://www.postgresql.org)
-- [Nodemon](https://nodemon.io)
+## 🛠️ Tech Stack
 
-## Create Database and User Table
+### Backend
+- **Node.js** with Express.js
+- **PostgreSQL** database
+- **Passport.js** for authentication
+- **bcrypt** for password hashing
+- **OpenWeather API** for weather data
 
-Create a new database, then create a `user` table using the query found in `database.sql`.
+### Frontend
+- **React** with hooks
+- **Material-UI** with custom dark theme
+- **React Router** for navigation
 
-* Note: `pool.js` is initially configured to connect to a database named `prime_app`. If you choose your own name, you'll need to modify `pool.js` so it knows how to connect to your database.
+### Additional Tools
+- **express-session** for session management
+- **axios** for API requests
+- **dotenv** for environment variables
 
-## Initial Setup Instructions
+## 🚀 Getting Started
 
-- In this repo's **root directory**, run `npm install`.
-- Create an `.env` file in the **root directory**, then paste this line into the file:
-    ```plaintext
-      SERVER_SESSION_SECRET=superDuperSecret
-    ```
-- While you're in your new `.env` file, take the time to replace `superDuperSecret` with some a random string like `25POUbVtx6RKVNWszd9ERB9Bb6` to keep your application secure. 
-    - Here's a site that can help you: [Password Generator Plus](https://passwordsgenerator.net).
-    - If you skip this step, create a secret with less than eight characters, or leave it as `superDuperSecret`, you'll get a big warning message each time you start your server.
-- Run `npm run server` to start the server.
-- Run `npm run client` to start the client.
-- Navigate to `localhost:5173`.
-    - Verify that you are able to:
-        - Register as a new user.
-        - Log out.
-        - Log back in.
-        - Log out.
-- Congrats! You now have a starting line for the cool thing you're about to build. 🙂
+### Prerequisites
+- Node.js (v14 or higher)
+- PostgreSQL database
+- OpenWeather API key
 
-## Lay of the Land
+### Installation
 
-This repository is intentionally quite minimal. It features the same directory structure that you know and love:
+1. **Clone the repository**
+   ```bash
+   git clone [your-repo-url]
+   cd neighkid
+   ```
 
-- `src/`: The React application and Zustand store.
-- `public/`: Static assets for the client-side. (In this case, just a `favicon.ico` file.)
-- `server/`: The Express server.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-Much of the code code is descriptively commented. We recommend reading through the comments, getting a lay of the land, and becoming more comfortable with how it works before you start building on top of it.
+3. **Set up environment variables**
+   
+   Create a `.env` file in the root directory:
+   ```env
+   SERVER_SESSION_SECRET=your-secret-key-here
+   DATABASE_URL=postgresql://username:password@localhost:5432/neighkid
+   OPENWEATHER_API_KEY=your-openweather-api-key
+   PORT=5001
+   ```
 
-For example, you're going to need to create new React Routes and Nav links as you build out your application. To do so, you'll first need a clear understanding of:
+4. **Set up the database**
+   - Create a PostgreSQL database named `neighkid`
+   - Run your database schema (you'll need to create tables for `user` and `horse`)
 
-- How the `<Route>`s in `App.jsx` function.
-- How the `<NavLink>`s in `Nav.jsx` function.
+5. **Start the application**
+   ```bash
+   npm start
+   ```
 
+The server will start on port 5001 (or your specified PORT).
 
-## Don't Forget to Update the Documentation
+## 📊 Database Schema
 
-Don't forget to refactor this README file, as well as *the code comments in this project*, to read less like a starter repo and more like a finished project.
+### User Table
+- `id` - Primary key
+- `username` - Unique username
+- `password` - Hashed password
 
-## Have Fun
+### Horse Table
+- `id` - Primary key
+- `horse_name` - Name of the horse
+- `owner` - Owner information
+- `clipped_status` - Boolean indicating if horse is clipped
+- `pic` - Picture URL/path
 
-Remember. This is only a two-week sprint! The goal is to:
+## 🌡️ Blanket Recommendation Logic
 
-- **Take the most clear and straightforward path to MVP!**
-- Ensure your MVP functions as expected.
-    - If you're going to build more stuff on top of it, you need to be able to trust it!
+The application uses a sophisticated algorithm that considers:
+- **Temperature** (in Fahrenheit)
+- **Clipped Status** (whether the horse's coat is clipped)
 
-Once you've attained that, you'll have the opportunity to:
+### Recommendation Guidelines:
+- **Below 0°F**: Horses stay inside with stable sheets
+- **0-10°F**: Heavy blankets with additional layers
+- **10-20°F**: Heavy blankets with varying accessories
+- **20-30°F**: Medium weight blankets
+- **30-40°F**: Light to medium weight depending on clipping
+- **40-50°F**: Light blankets or sheets
+- **Above 50°F**: No blanket needed
 
-- Take stock of how much time is left, as well as how much bandwidth you have.
-- Reason about which stretch goal(s) to attempt.
+## 🔐 API Endpoints
+
+### Authentication
+- `GET /api/user` - Get current user info
+- `POST /api/user/register` - Register new user
+- `POST /api/user/login` - Login user
+- `POST /api/user/logout` - Logout user
+
+### Horse Management
+- `GET /api/horse` - Get all horses
+- `GET /api/horse/:id` - Get specific horse
+- `POST /api/horse` - Add new horse
+- `PUT /api/horse/:id` - Update horse
+- `DELETE /api/horse/:id` - Delete horse
+
+### Blanket Recommendations
+- `GET /api/blanket-recommendation?zip=:zip&horseId=:horseId` - Get blanket recommendation
+
+## 🎨 UI Features
+
+- **Dark Theme**: Custom Material-UI dark theme for better user experience
+- **Responsive Design**: Works on desktop and mobile devices
+- **Interactive Cards**: Clean horse profile cards with edit/delete functionality
+- **Form Validation**: Proper form handling and validation
+
+## 🔧 Configuration
+
+### Environment Variables
+- `SERVER_SESSION_SECRET`: Session secret (min 8 characters)
+- `DATABASE_URL`: PostgreSQL connection string
+- `OPENWEATHER_API_KEY`: API key from OpenWeather
+- `PORT`: Server port (default: 5001)
+
+### Security Features
+- Password hashing with bcrypt
+- Session-based authentication
+- Environment variable protection
+- SQL injection prevention with parameterized queries
+
+## 📱 Usage
+
+1. **Register/Login**: Create an account or log in
+2. **Add Horses**: Add your horses with their details and clipped status
+3. **Get Recommendations**: Enter your zip code and select a horse to get blanket recommendations
+4. **Manage Horses**: Edit or delete horse profiles as needed
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🙏 Acknowledgments
+
+- OpenWeather API for weather data
+- Material-UI for the component library
+- The equestrian community for blanket recommendation guidelines
+
+## 🐛 Known Issues
+
+- Database schema needs to be manually created (consider adding migration scripts)
+- Some router code contains commented-out imports that could be cleaned up
+
+## 🔮 Future Enhancements
+
+- Weather forecast integration for multi-day planning
+- Horse health tracking features
+- Mobile app version
+- Email notifications for weather alerts
+- Integration with local weather stations
